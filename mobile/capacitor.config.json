@@ -1,0 +1,7 @@
+{
+  "appId": "com.entraiot.app",
+  "appName": "Entraiot",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false, "backgroundColor": "#070d17" }
+}

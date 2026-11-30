@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: entraiot
+    runtime: node
+    plan: starter            # persistent disk needs a paid plan
+    buildCommand: "echo no build step"
+    startCommand: "npm start"
+    healthCheckPath: /api/health
+    disk: { name: entraiot-data, mountPath: /var/data, sizeGB: 5 }
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "22" }
+      - { key: ENTRAIOT_DB, value: /var/data/entraiot.db }
+      - { key: ENTRAIOT_UPLOADS, value: /var/data/uploads }
+      - { key: ENTRAIOT_BACKUPS, value: /var/data/backups }
+      - { key: PUBLIC_URL, value: https://app.entraiot.com }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: EMAIL_FROM, sync: false }

@@ -1,0 +1,22 @@
+{
+  "name": "entraiot",
+  "version": "0.1.2",
+  "description": "Entraiot \u2014 multi-domain business operating system (Entraiot, Entrabuild, EntraFood, EntraCore + Founder's Corner). One backend, one web dashboard, one Android app.",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "setup": "node --disable-warning=ExperimentalWarning scripts/setup-founder.js",
+    "demo": "ENTRAIOT_DB=data/demo.db node --disable-warning=ExperimentalWarning scripts/seed-demo.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js",
+    "android:init": "cd mobile && npm install && npx cap add android",
+    "start:demo": "ENTRAIOT_DB=data/demo.db node --disable-warning=ExperimentalWarning server/index.js",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.js",
+    "android": "cd mobile && npm run android"
+  },
+  "author": "EntraIoT Solutions Private Limited \u2014 Salvin Jones (Founder & Director), Shalini L (CEO & MD)",
+  "license": "UNLICENSED"
+}
