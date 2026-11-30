@@ -155,6 +155,7 @@ function createServer(db) {
 
 if (require.main === module) {
   const db = DB.open();
+  require('./bootstrap').bootstrap(db);
   const port = Number(process.env.PORT || 8080);
   createServer(db).listen(port, () => console.log(`Entraiot running on http://localhost:${port}`));
   J.start(db);

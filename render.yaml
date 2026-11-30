@@ -1,18 +1,20 @@
+# Render FREE tier (development). No permanent disk: the database resets when the
+# service sleeps (~15 min idle) or redeploys. The bootstrap variables below recreate
+# the Founder + team automatically on every start. Work data (tasks, reports) resets.
 services:
   - type: web
     name: entraiot
     runtime: node
-    plan: starter            # persistent disk needs a paid plan
+    plan: free
     buildCommand: "echo no build step"
     startCommand: "npm start"
     healthCheckPath: /api/health
-    disk: { name: entraiot-data, mountPath: /var/data, sizeGB: 5 }
     envVars:
-      - { key: NODE_ENV, value: production }
       - { key: NODE_VERSION, value: "22" }
-      - { key: ENTRAIOT_DB, value: /var/data/entraiot.db }
-      - { key: ENTRAIOT_UPLOADS, value: /var/data/uploads }
-      - { key: ENTRAIOT_BACKUPS, value: /var/data/backups }
-      - { key: PUBLIC_URL, value: https://app.entraiot.com }
-      - { key: RESEND_API_KEY, sync: false }
-      - { key: EMAIL_FROM, sync: false }
+      - { key: ALLOWED_ORIGINS, value: https://entraiot-app.vercel.app }
+      - { key: FOUNDER_EMAIL, sync: false }
+      - { key: FOUNDER_NAME, value: Salvin Jones }
+      - { key: FOUNDER_PASSWORD, sync: false }
+      - { key: FOUNDER_TOTP_SECRET, sync: false }
+      - { key: BOOTSTRAP_TEAM, sync: false }
+      - { key: TEAM_PASSWORD, sync: false }

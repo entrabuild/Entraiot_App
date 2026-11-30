@@ -40,18 +40,24 @@ The demo has only the three-person company team. Every login uses the password `
 
 The automated tests create temporary test-only accounts for every role, such as HR, Manager and Intern. That is how they prove each role is blocked. Those test accounts never appear in the app.
 
-## Go live at app.entraiot.com (Render)
+## Development hosting (free): Render server + Vercel screens
+
+The free Render tier has no permanent disk. Work data resets when the server sleeps (after about 15 minutes idle) or redeploys. Accounts come back automatically from the settings below. Before real use, move to permanent storage.
 
 ```bash
-# 1. Push this folder to a private GitHub repo
-# 2. Render → New → Blueprint → pick the repo (render.yaml sets up the server + 5 GB disk)
-# 3. Render → Shell, then create YOUR Founder account (one time only):
-npm run setup
-# 4. GoDaddy DNS → add CNAME:  app  →  <your-render-service>.onrender.com
-# 5. Render → Settings → Custom domain → app.entraiot.com
-```
+# On your laptop, in this folder: make your authenticator key and add it to Google Authenticator ("Enter a setup key")
+npm run secret
 
-entraiot.com stays on Vercel as your company website. The business app lives at **app.entraiot.com**.
+# Render → New → Blueprint → pick the repo → fill these when asked:
+FOUNDER_EMAIL=salvin@entraiot.com
+FOUNDER_PASSWORD=<your password, 10+ characters with letters and numbers>
+FOUNDER_TOTP_SECRET=<the key from npm run secret>
+BOOTSTRAP_TEAM=Shalini L|<shalini email>|entraiot:ceo,entrabuild:ceo;Balamurugan|<bala email>|entraiot:employee,entrabuild:developer
+TEAM_PASSWORD=<first-login password for Shalini and Balamurugan>
+
+# In the repo, edit web/config.js (use the URL Render shows), then git push. Vercel redeploys by itself:
+window.ENTRAIOT_API = 'https://entraiot.onrender.com';
+```
 
 ## Build the Android app (on your Dell laptop with Android Studio installed)
 

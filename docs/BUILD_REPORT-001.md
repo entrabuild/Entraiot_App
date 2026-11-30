@@ -33,9 +33,15 @@
 - **The whole UI now uses only the logo's navy and copper.** Primary buttons are copper. Active tabs and avatars are navy.
 - **Light and dark themes:** switch with the sun/moon button in the top bar, on the sign-in page, or under Profile → Appearance. The choice is saved per device. Without a saved choice, the app follows the phone's or computer's setting.
 
+## Update 0.1.3: free development hosting
+
+- **Screens on Vercel (entraiot-app.vercel.app), server on Render's free tier.**
+- **New `server/bootstrap.js`:** on every start with an empty database, it recreates the Founder (with a fixed authenticator key) and the team (Shalini L, Balamurugan) from Render settings.
+- **Known limits of the free tier:** work data resets when the server sleeps or redeploys. The first visit after a sleep takes about 50 seconds. The 7 PM closing only runs if the server is awake.
+
 ## Tests (`npm test`)
 
-**36 passed, 0 failed.**
+**38 passed, 0 failed.**
 
 Every one of the 17 security items in Part 17 is covered:
 
